@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax_Flask 專案</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+
+</head>
+
+<body>
+    {% include '_navbar.html' %}
+    <div class="container mt-3">
+        <h3>JSON 練習</h3>
+        <table id="userList">
+            <thead>
+                <tr>
+                    <th>id</th>
+                    <th>姓名</th>
+                    <th>電子郵件</th>
+                    <th>年紀</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+        <ul id='ul1'>
+
+
+        </ul>
+
+
+        <div class="card" style="width: 18rem;">
+            <img src="..." class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the
+                    card’s content.</p>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">An item</li>
+                <li class="list-group-item">A second item</li>
+                <li class="list-group-item">A third item</li>
+            </ul>
+            <div class="card-body">
+                <a href="#" class="card-link">Card link</a>
+                <a href="#" class="card-link">Another link</a>
+            </div>
+        </div>
+
+
+
+
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+            crossorigin="anonymous"></script>
+        <script src="/static/scripts/travel.js"></script>
+        <script>
+            const users = [
+                { "id": 1, "UserName": "Alice", "UserEmail": "alice@company.com", "age": 28 },
+                { "id": 2, "UserName": "Bob", "UserEmail": "bob@company.com", "age": 34 },
+                { "id": 3, "UserName": "Charlie", "UserEmail": "charlie@company.com", "age": 22 }]
+
+            //如何讀取 users JSON 中的資料
+            //如何將讀出的資料顯示在網頁上
+            // const datas = [索引值:value,1:value,2:value]陣列
+            // datas[0]
+            // user => [] =>array
+            // console.log(users[2]);
+            // console.log(users[2].UserName);
+            // const data = { "user": user };
+
+
+
+            //array物件提供的方法 forEach
+            // user.forEach((value,index,array)=>{
+            // })
+
+            // const theUl = document.querySelector('#ul1');
+            // const tb = document.querySelector('#userList>tbody');
+            // let lis = '';
+            // let tds = '';
+
+            // // users.forEach((user, index, array) => {
+            // //     // console.log(index);
+            // //     // console.log(array);
+            // //     console.log(user);
+            // //     console.log(user.id);
+            // //     console.log(user.UserName);
+            // //     console.log(user.age);
+            // //     lis += `<li>${user.UserName}</li>`
+            // //     // console.log(index);
+            // //     // console.log(array);
+            // // })
+
+
+            // users.forEach((user, index, array) => {
+
+            //     const { id, UserName, UserEmail, age } = user;
+            //     tds += `
+            //     <tr>
+            //         <td>${id}</td>
+            //         <td>${UserName}</td>
+            //         <td>${UserEmail}</td>
+            //         <td>${age}</td>
+            //     </tr>
+                
+            //     `
+            //     // console.log(index);
+            //     // console.log(array);
+            // })
+
+            // tb.innerHTML = tds;
+
+            // console.log(lis)
+            // theUl.innerHTML = lis;
+            
+
+
+
+
+
+        </script>
+</body>
+
+</html>

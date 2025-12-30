@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax_Flask 專案</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+    </style>
+</head>
+
+<body>
+    {% include '_navbar.html' %}
+    <div class="container">
+
+
+        <div class="container mt-5">
+            <!-- <div class="row justify-content-center"> -->
+            <button id="buttonStart" class="btn btn-primary">Ajax 開始</button>
+            <button id="buttonStart" class="btn btn-primary">Ajax 結束</button>
+            <img id="img1" src="static/images/Loading.gif" style="display: none;" alt="載入中..." />
+
+
+            <div id="divInfo" class="alert mt-5"></div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const divInfo = document.querySelector('#divInfo');
+        const imgLoader = document.querySelector('#img1');
+        const btnStart = document.querySelector('#buttonStart');
+
+        //同步
+        // const a =setTimeout(1000);
+        // console.log('a')
+
+        // callback 回呼 => 非同步
+        // setTimeout(() => {
+        //     console.log("A");
+        //     setTimeout(() => {
+        //         console.log("B");
+        //         setTimeout(() => {
+        //             console.log("C");
+        //         }, 1000)
+        //     }, 1000)
+        // }, 1000)
+
+        // 與下面相同
+        // () => { } 箭頭函式
+        // btnStart.addEventListener('click',() => {
+        //     console.log('click');
+        // })
+
+        function printsomething(data) {
+            const promise = new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    resolve(data);
+                }, 1000)
+            })
+            return promise;
+        }
+
+
+
+
+
+        // 建立promise物件
+
+        const promise = new Promise((resolve, reject) => {
+
+            if (true) {
+                resolve('成功');
+
+            } else {
+                reject('失敗');
+            }
+        });
+
+        console.log(promise);
+
+        promise.then(data => console.log(data))
+            .catch(error => console.log(error))
+            .finally(() => console.log('end'));
+
+
+    </script>
+</body>
+
+</html>
