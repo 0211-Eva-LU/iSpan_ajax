@@ -6,7 +6,7 @@ from resources.member_api import MembersResource, MemberResource, MemberExistChe
 from resources.address_api import  CityResource, DistrictResource, RoadResource
 from resources.demo_api import QueryStringDemo, PathDemo, FormDataDemo, JsonDemo, ImageUploadDemo
 from resources.spot_api import Spots, SpotCategoryStats, SpotsByDistrict, SpotTitleSearch
-
+from resources.user_api import Users,User
 
 api_bp = Blueprint('api', __name__)
 api = Api(api_bp)
@@ -30,10 +30,16 @@ api.add_resource(CityResource, '/cities')
 api.add_resource(DistrictResource, '/districts')
 api.add_resource(RoadResource, '/roads')
 
+api.add_resource(Users,'/users')
+api.add_resource(User,'/users/<int:user_id>')
 
+#http://127.0.0.1:5000/api/demo/query?name=tom&age=27
 api.add_resource(QueryStringDemo, '/demo/query')
+
+#要做路由設計
 # http://127.0.0.1:5000/api/demo/path/John/25
 api.add_resource(PathDemo, '/demo/path/<string:name>/<int:age>')
+
 api.add_resource(FormDataDemo, '/demo/form')
 api.add_resource(JsonDemo, '/demo/json')  
 api.add_resource(ImageUploadDemo, '/demo/image')  

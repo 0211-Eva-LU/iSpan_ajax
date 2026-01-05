@@ -5,6 +5,11 @@ from routes.page import page_bp
 from routes.api import api_bp
 from models import db # 從 models/__init__.py 匯入 db 物件
 import os
+from transformers import AutoProcessor, AutoModel
+import torch
+from models_loader import init_all_models
+#載入模型
+init_all_models()
 
 # 建立 Flask 物件
 app = Flask(__name__)

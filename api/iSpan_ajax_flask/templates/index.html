@@ -21,7 +21,7 @@
         <div class="container mt-5">
             <!-- <div class="row justify-content-center"> -->
             <button id="buttonStart" class="btn btn-primary">Ajax 開始</button>
-            <button id="buttonStart" class="btn btn-primary">Ajax 結束</button>
+            <button id="buttonEnd" class="btn btn-primary">Ajax 結束</button>
             <img id="img1" src="static/images/Loading.gif" style="display: none;" alt="載入中..." />
 
 
@@ -34,7 +34,100 @@
         const divInfo = document.querySelector('#divInfo');
         const imgLoader = document.querySelector('#img1');
         const btnStart = document.querySelector('#buttonStart');
+        const btnEnd = document.querySelector('#buttonEnd')
 
+
+        // function hi(){}
+
+        //(a,b) => {} ()=>{}
+        // a => {}
+
+
+        btnStart.addEventListener('click', () => {
+            const apiUrl = 'http://127.0.0.1:5000/api/hello';
+            console.log(fetch(apiUrl));
+            fetch(apiUrl)
+                .then(res => {
+                    console.log(res);
+                    console.log(res.headers.get('Content-Type'));
+                    console.log(res.headers.get('Content-Encoding'));
+                    console.log(res.headers.get('Date'));
+                    console.log(res.status);
+                    console.log(res.ok);
+                    console.log(res.url);
+                    console.log(res.body);
+                    console.log(res.json());
+
+                    return res.json()
+                })
+                .then(data => {
+                    console.log(data);
+                })
+
+
+        })
+
+        btnStart.addEventListener('click', async () => {
+            const apiUrl = 'http://127.0.0.1:5000/api/hello';
+
+
+
+            //async await
+            const response = await fetch(apiUrl);
+            const data = await response.json();
+            divInfo.innerHTML = `<h2>${data.message}</h2>`;
+        })
+        //async await
+        const response = await fetch(apiUrl);
+        //先確認 ok 為 true
+        if (response.ok) {
+            //再確認格式是否正確
+            const contentType = response.headers.get('Content-Type');
+            if (contentType && contentType.includes('application/json')) {
+                const data = await response.json();
+                divInfo.innerHTML = `<h2>${data.message}</h2>`;
+            } else {
+                console.log('回傳資料格式不正確!!')
+            }
+
+
+        } else {
+            console.log('status：', response.status);
+        }
+
+
+
+        const apiUrl = 'http://127.0.0.1:5000/api/hello1';
+
+        try {
+            //有可能發生錯誤
+            //async await
+            const response = await fetch(apiUrl);
+
+            //先確認 ok 為 true
+            if (!response.ok) throw new Error('有錯誤，無法取得資料!!');
+
+            const data = await response.json();
+            divInfo.innerHTML = `<h2>${data.message}</h2>`;
+
+        } catch (error) {
+            divInfo.textContent = error.message;
+        } finally {
+            console.log('請求結束!!')
+        }
+
+
+
+
+        btnStart.addEventListener('click', () => {
+            const apiUrl = 'http://127.0.0.1:5000/api/hello';
+            console.log(fetch(apiUrl));
+            fetch(apiUrl)
+                .then(response => response.json())
+                .then(data => {
+                    divInfo.textContent = data.message;
+                })
+        })
         //同步
         // const a =setTimeout(1000);
         // console.log('a')

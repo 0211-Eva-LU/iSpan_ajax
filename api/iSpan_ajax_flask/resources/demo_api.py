@@ -2,6 +2,20 @@ from flask import request, abort
 from flask_restful import Resource
 import os, uuid
 from werkzeug.utils import secure_filename
+from PIL import Image
+import models_loader
+from models_loader import init_all_models
+from google import genai
+#載入模型
+init_all_models()
+from dotenv import load_dotenv
+from google import genai
+
+
+load_dotenv() # 載入 .env 
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+
+
 
 class QueryStringDemo(Resource):
     def get(self):
@@ -32,8 +46,28 @@ class JsonDemo(Resource):
         
         name = data.get('name')
         age = data.get('age')
-        
-        return {"method": "JSON", "received": data}, 201
+        feedback = data.get('feedback')
+        result = models_loader.classifier(feedback)[0]
+        prompt = f'''
+        學生評論是{feedback}
+        ai判定情緒事{result['label']}，信心度{result['score']}
+        請以教學顧問的身分給50字內的教學改善建議
+        '''
+        #get可以在瀏覽器測試,post不行
+
+        response= client.models.generate_content(
+            model = 'gemini-2.5-flash',
+            contents=prompt
+        )
+
+        print(response.text)
+        print(result)
+        return {
+            "method": "JSON", 
+            "received": data,
+            'sentiment':result['label'],
+            'score':round(result['score'])
+                }, 201
     
 UPLOAD_FOLDER = os.path.join('static', 'uploads')
 
@@ -63,7 +97,24 @@ class ImageUploadDemo(Resource):
         filepath = os.path.join(UPLOAD_FOLDER, new_filename)
         image.save(filepath)
 
+
+
+         #影像描述
+        # 讀取圖片
+        raw_image = Image.open(filepath).convert('RGB')
+         # 處理圖片
+        inputs = models_loader.processor(raw_image, return_tensors="pt")
+         # 生成文字
+        out = models_loader.model.generate(**inputs, max_new_tokens=50)
+        # 解碼輸出
+        description = models_loader.processor.decode(out[0], skip_special_tokens=True)
+
+
+
         return {
             'message': '檔案上傳成功',
-            'url': f'{UPLOAD_FOLDER}\{new_filename}'
+            'url': filepath,
+            'description' : description
         }
+    
+   
